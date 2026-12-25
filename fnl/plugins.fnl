@@ -51,7 +51,6 @@
    (codeberg "andyg/leap.nvim")
    (do (set vim.g.nvim_surround_no_mappings true)
      (github "kylechui/nvim-surround"))
-   (github "jake-stewart/multicursor.nvim")
    (github "hrsh7th/nvim-insx")
    (do (hook! [:install :update] "parinfer-rust"
          #(vim.system ["cargo" "build" "--release"]
@@ -61,6 +60,7 @@
                         (print stderr))))
      (github "eraserhd/parinfer-rust"))
    (github "tpope/vim-repeat")
+   (github "HakonHarnes/img-clip.nvim")
 
    ;; Language
    ;;; LSP

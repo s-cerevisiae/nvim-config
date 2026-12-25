@@ -9,6 +9,8 @@ highlight SpecialKey gui=NONE cterm=NONE
 highlight diffNewFile gui=NONE cterm=NONE
 highlight diffOldFile gui=NONE cterm=NONE
 
+highlight link MCursor lCursor
+
 " mini.clue
 highlight link MiniClueNextKey Constant
 highlight link MiniClueNextKeyWithPostKeys Keyword

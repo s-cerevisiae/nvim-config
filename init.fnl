@@ -4,8 +4,7 @@
 
 (dot (require :vim._core.ui2)
      (enable {:enable true
-              :msg {:targets "msg"
-                    :msg {:timeout 1500}}}))
+              :msg {:targets "msg"}}))
 
 (set _G.quotient #(math.floor (/ $1 $2)))
 

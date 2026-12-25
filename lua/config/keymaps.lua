@@ -192,7 +192,6 @@ do
     return vim.ui.open(vim.fn.findfile(vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), {type = vim.fn.mode()})[1]))
   end
   open_file_visual = _34_
-  local mc = require("multicursor-nvim")
   local function _35_()
     return fzf("commands")
   end
@@ -202,24 +201,9 @@ do
   local function _37_()
     return fzf("undotree")
   end
-  map_group("<leader>", "menu", {"<leader>", _35_, "Command Palette"}, {"b", _36_, "Buffers"}, {"o", open_file, "Open file in system"}, {"o", open_file_visual, "Open file in system", {mode = "x"}}, {"u", _37_, "Undo Tree"}, {"D", toggle_diags, "Toggle Diagnostics Style"}, {"g", "<cmd>Neogit<cr>", "Neogit"}, {"w", "<c-w>", "window", {remap = true}}, {"s", "<Plug>(leap-anywhere)", "Leap"}, {"c", mc.toggleCursor, "Multiple Cursors"}, {"c", mc.matchCursors, "Match Cursors", {mode = "x"}})
-  local function _38_(layer)
-    local function _39_()
-      if not mc.cursorsEnabled() then
-        return mc.enableCursors()
-      else
-        return nil
-      end
-    end
-    layer("n", "<cr>", _39_)
-    local function _41_()
-      return mc.clearCursors()
-    end
-    return layer("n", "<c-l>", _41_)
-  end
-  mc.addKeymapLayer(_38_)
+  map_group("<leader>", "menu", {"<leader>", _35_, "Command Palette"}, {"b", _36_, "Buffers"}, {"o", open_file, "Open file in system"}, {"o", open_file_visual, "Open file in system", {mode = "x"}}, {"u", _37_, "Undo Tree"}, {"D", toggle_diags, "Toggle Diagnostics Style"}, {"g", "<cmd>Neogit<cr>", "Neogit"}, {"w", "<c-w>", "window", {remap = true}}, {"s", "<Plug>(leap-anywhere)", "Leap"})
 end
-local _let_42_ = require("mini.clue")
-local setup = _let_42_.setup
-local gen_clues = _let_42_.gen_clues
-return setup({triggers = {{mode = "n", keys = "<c-w>"}, {mode = "n", keys = "]"}, {mode = "n", keys = "["}, {mode = "i", keys = "<c-r>"}, {mode = "c", keys = "<c-r>"}, {keys = "<leader>", mode = "n"}, {keys = "g", mode = "n"}, {keys = "`", mode = "n"}, {keys = "'", mode = "n"}, {keys = "\"", mode = "n"}, {keys = "z", mode = "n"}, {keys = "<leader>", mode = "x"}, {keys = "g", mode = "x"}, {keys = "`", mode = "x"}, {keys = "'", mode = "x"}, {keys = "\"", mode = "x"}, {keys = "z", mode = "x"}}, clues = {gen_clues.g(), gen_clues.z(), gen_clues.marks(), gen_clues.registers(), gen_clues.windows({submode_resize = true}), gen_clues.square_brackets(), {{keys = "<leader>dh", mode = "n", postkeys = "<leader>d"}, {keys = "<leader>dj", mode = "n", postkeys = "<leader>d"}, {keys = "<leader>dk", mode = "n", postkeys = "<leader>d"}, {keys = "<leader>dl", mode = "n", postkeys = "<leader>d"}}, key_groups}, window = {config = {width = "auto", border = "none"}}})
+local _let_38_ = require("mini.clue")
+local setup = _let_38_.setup
+local gen_clues = _let_38_.gen_clues
+return setup({triggers = {{mode = "n", keys = "<c-w>"}, {mode = "n", keys = "]"}, {mode = "n", keys = "["}, {mode = "i", keys = "<c-r>"}, {mode = "c", keys = "<c-r>"}, {keys = "<leader>", mode = "n"}, {keys = "<localleader>", mode = "n"}, {keys = "g", mode = "n"}, {keys = "`", mode = "n"}, {keys = "'", mode = "n"}, {keys = "\"", mode = "n"}, {keys = "z", mode = "n"}, {keys = "<leader>", mode = "x"}, {keys = "<localleader>", mode = "x"}, {keys = "g", mode = "x"}, {keys = "`", mode = "x"}, {keys = "'", mode = "x"}, {keys = "\"", mode = "x"}, {keys = "z", mode = "x"}}, clues = {gen_clues.g(), gen_clues.z(), gen_clues.marks(), gen_clues.registers(), gen_clues.windows({submode_resize = true}), gen_clues.square_brackets(), {{keys = "<leader>dh", mode = "n", postkeys = "<leader>d"}, {keys = "<leader>dj", mode = "n", postkeys = "<leader>d"}, {keys = "<leader>dk", mode = "n", postkeys = "<leader>d"}, {keys = "<leader>dl", mode = "n", postkeys = "<leader>d"}}, key_groups}, window = {config = {width = "auto", border = "none"}}})

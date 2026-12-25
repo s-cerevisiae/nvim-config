@@ -23,11 +23,16 @@
    "ocamllsp"
    "hls"
    "nil_ls"
-   "rescriptls"])
+   "rescriptls"
+   "slint_lsp"])
 
 (dot (require :typescript-tools)
      (setup {:single_file_support false
              :settings {:tsserver_max_memory 4096}}))
+
+(local fnl-path
+  (let [[{: path}] (vim.pack.get ["nfnl"] {:info false})]
+    (.. path "/script/fennel.lua")))
 
 (dot (require :iron.core)
      (setup {:config
@@ -35,7 +40,7 @@
               {:scheme {:command #(or vim.g.iron#cmd#scheme ["guile"])}
                :python {:command #(or vim.g.iron#cmd#python ["python"])
                         :format (dot (require :iron.fts.common) bracketed_paste)}
-               :fennel {:command ["nvim" "-l" (.. (vim.fn.stdpath "data") "/lazy/nfnl/script/fennel.lua")]}}
+               :fennel {:command ["nvim" "-l" fnl-path]}}
               :repl_open_cmd (dot (require :iron.view) (split "25%"))}}))
 
 (dot (require :zk)
@@ -43,9 +48,7 @@
 
 (let [web-fts ["javascript" "javascriptreact"
                "typescript" "typescriptreact"
-               "css" "html" "json" "jsonc"]
-      ;; Not supported by biome yet
-      web-extra-fts ["scss"]]
+               "css" "scss" "html" "json" "jsonc"]]
   (dot (require :conform)
        (setup {:default_format_opts
                {:lsp_format "fallback"
@@ -55,8 +58,6 @@
                (vim.tbl_extend "keep"
                  (collect [_ ft (pairs web-fts)]
                    ft ["biome" "prettier"])
-                 (collect [_ ft (pairs web-extra-fts)]
-                   ft ["prettier"])
                  {:python ["ruff_format"]})})))
 
 (let [ts (require :nvim-treesitter)
@@ -92,19 +93,3 @@
            #(vim.cmd.RustLsp "hover" "actions")
            {:silent true :buffer 0})
          nil)))
-
-;; Evaluate "*.data.clj" and write the output to file
-(fn write-data-clj [buf]
-  (let [script-file (vim.api.nvim_buf_get_name buf)
-        data-file (string.sub script-file 1 -10)]
-    (vim.system ["bb" "-f" script-file] {}
-      (fn [{: stdout}]
-        (doto (io.open data-file "w")
-              (: :write stdout)
-              (: :close))))))
-
-(doto (augroup "DataClj")
-  (autocmd "BufWritePost" "*.data.clj"
-    (fn [{: buf}]
-      (write-data-clj buf)
-      nil)))

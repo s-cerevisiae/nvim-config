@@ -13,6 +13,7 @@
   :signcolumn "number"
 
   :cmdheight 0
+  :showcmdloc "statusline"
 
   :cursorline true
 
@@ -67,6 +68,8 @@
 
   ;; Project local config files
   :exrc true})
+
+(vim.opt.messagesopt:append {:timeout 1500})
 
 (set vim.g.mapleader " ")
 (set vim.g.maplocalleader "\\")

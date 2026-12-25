@@ -1,9 +1,10 @@
 (import-macros {: dot} :macros)
 (local {: augroup : autocmd} (require :utils))
 
-;; highlight on yank
-(doto (augroup "YankHighlight")
-  (autocmd "TextYankPost" "*" #(vim.highlight.on_yank)))
+;; highlight on yank and put
+(doto (augroup "YankPutHighlight")
+  (autocmd "TextYankPost" "*" #(vim.hl.hl_op))
+  (autocmd "TextPutPost" "*" #(vim.hl.hl_op)))
 
 (doto (augroup "DocumentHighlight")
   ;; highlight is manually triggered

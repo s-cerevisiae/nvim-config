@@ -3,8 +3,6 @@
 (let [leap (require :leap)]
   (set leap.opts.safe_labels "fnut/FNLHMUGTZ?"))
 
-(dot (require :multicursor-nvim) (setup))
-
 (dot (require :mini.align) (setup))
 
 (dot (require :mini.comment)
@@ -41,3 +39,5 @@
     (auto-pair! l r)
     (fast-break! l r)
     (delete-pair! l r)))
+
+(dot (require "img-clip") (setup))

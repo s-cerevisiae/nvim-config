@@ -8,6 +8,8 @@
 
 (dot (require :mini.indentscope) (setup {}))
 
+(local mcursor-ns (vim.api.nvim_create_namespace "nvim.multicursor"))
+
 (let [line (require :mini.statusline)]
   (fn content []
     (let [(mode mode_hl) (line.section_mode {:trunc_width 80})
@@ -21,7 +23,13 @@
           diff vim.b.gitsigns_status
           diags (line.section_diagnostics {:trunc_width 40 :icon ""
                                            :signs {:ERROR "󰅘 " :WARN "󰀪 " :INFO "󰋽 " :HINT "󰌶 "}})
-          search (line.section_searchcount {:trunc_width 40})
+          mcursor (let [cursors (vim.api.nvim_buf_get_extmarks 0 mcursor-ns 0 -1)
+                        count (length cursors)]
+                    (if (> count 0)
+                        (.. count "󰗧")))
+          showcmd "%S"
+          search (line.section_searchcount {:trunc_width 40
+                                            :options {:recompute false}})
           record (let [reg (vim.fn.reg_recording)]
                    (if (~= reg "")
                        (.. "󰋱 " reg)))
@@ -33,7 +41,7 @@
                             "%<"
                             {:hl "StatusLineNC" :strings [diff diags]}
                             "%="
-                            {:strings [search record]}
+                            {:strings [showcmd mcursor search record]}
                             {:hl "StatusLine" :strings [file]}
                             {:hl mode_hl :strings [loc]}])))
   (line.setup {:content {:active content}}))

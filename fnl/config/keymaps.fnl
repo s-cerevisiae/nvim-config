@@ -164,8 +164,7 @@
                                               {:type (vim.fn.mode)})
                             (. 1)
                             (vim.fn.findfile)
-                            (vim.ui.open))
-      mc (require :multicursor-nvim)]
+                            (vim.ui.open))]
   (map-group "<leader>" "menu"
     ["<leader>" #(fzf :commands) "Command Palette"]
     ["b" #(fzf :buffers) "Buffers"]
@@ -175,15 +174,7 @@
     ["D" toggle-diags "Toggle Diagnostics Style"]
     ["g" "<cmd>Neogit<cr>" "Neogit"]
     ["w" "<c-w>" "window" {:remap true}]
-    ["s" "<Plug>(leap-anywhere)" "Leap"]
-    ["c" mc.toggleCursor "Multiple Cursors"]
-    ["c" mc.matchCursors "Match Cursors" {:mode "x"}])
-
-  (mc.addKeymapLayer
-   (fn [layer]
-     (layer "n" "<cr>" #(when (not (mc.cursorsEnabled))
-                          (mc.enableCursors)))
-     (layer "n" "<c-l>" #(mc.clearCursors)))))
+    ["s" "<Plug>(leap-anywhere)" "Leap"]))
 
 (macro triggers [modes keys & rest]
   (each [_ m (ipairs modes)]
@@ -200,7 +191,7 @@
 
 (let [{: setup : gen_clues} (require :mini.clue)]
   (setup {:triggers (triggers ["n" "x"]
-                      ["<leader>" "g" "`" "'" "\"" "z"]
+                      ["<leader>" "<localleader>" "g" "`" "'" "\"" "z"]
                       {:mode "n" :keys "<c-w>"}
                       {:mode "n" :keys "]"}
                       {:mode "n" :keys "["}
